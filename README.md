@@ -1,18 +1,20 @@
 # STONIC AI
 
-Android-native personal voice assistant starter. This repository replaces the previous SPY-AI prototype.
+Android-native personal voice assistant starter, maintained in the **SPY-AI** repository.
 
-## Current foundation
+## Implemented foundation
 - Kotlin + Jetpack Compose Android app
-- Foreground microphone service with a persistent notification
+- Foreground microphone service with persistent notification
 - Runtime microphone and notification permission requests
-- Urdu (Pakistan) speech recognition intent
-- Assistant UI foundation for chat, voice and settings
+- Urdu (Pakistan) speech recognition using Android SpeechRecognizer
+- Basic spoken commands: open camera, open settings, greeting, stop listening
+- Urdu text-to-speech replies
+- GitHub Actions workflow to build a debug APK
 
 ## Important Android limitation
-Android restricts background microphone access. The user must grant microphone permission and start listening while the app is visible. The foreground service shows a persistent notification. Always-on wake-word detection is a later phase and requires a dedicated low-power implementation and device testing; it is not claimed by this starter.
+The user must grant microphone permission and start the listening service while the app is visible. Android displays a persistent notification while the microphone foreground service is active. Speech recognition may rely on the device's speech service and internet connection. This is not an always-on wake-word engine; "Hey Stonic" detection is a later phase requiring a low-power implementation and device testing.
 
 ## Build
-Open this repository in Android Studio (Hedgehog or newer) or run the included GitHub Actions workflow. The workflow builds a debug APK.
+Open in Android Studio or run the included GitHub Actions workflow. The workflow uploads a debug APK artifact.
 
 Package: `com.pakpoint.stonic`
